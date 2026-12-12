@@ -1,0 +1,489 @@
+/* =========================================================
+   VARIABLES GLOBALES DE DISEÑO Y TIPOGRAFÍA (AGRORED - LOGIN)
+   ========================================================= */
+:root {
+  /* Colores principales de AGRORED */
+  --verde-agro: #06bc67;
+  --verde-suave: #e8f7ee;
+  --amarillo-agro: #f9d71c;
+  --negro: #1a1a1a;
+  --blanco: #ffffff;
+  --gris-texto: #555555;
+  --fondo: #f4f7f6;
+  --radio: 16px;
+  --green-bright: #8de37d;
+  --green-mid: #3a9d3a;
+  --green-dark: #1e7a1e;
+  --sombra: 0 14px 32px rgba(0, 0, 0, 0.14);
+
+  /* Familias tipográficas */
+  --fuente-titulos: "Arial Black", Arial, sans-serif;
+  --fuente-cuerpo: Arial, Helvetica, sans-serif;
+
+  /* Escala de tamaños para títulos y textos */
+  --tam-h1: 38px;       /* Título principal sobre la imagen lateral */
+  --tam-h2: 28px;       /* Encabezado principal del formulario de login */
+  --tam-h3: 22px;       /* Logotipo de texto o títulos del footer */
+  --tam-h4: 18px;       /* Subtítulos de columnas en el footer */
+  --tam-texto: 15px;    /* Texto normal de campos, subtítulos y botones */
+  --tam-pequeno: 13px;  /* Etiquetas, enlaces secundarios y mensajes de error */
+}
+
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+   ========================================================= */
+
+/* Aplica box-sizing, márgenes y rellenos base a todos los elementos */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tipografía y color base de la vista */
+body {
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  line-height: 1.5;
+  background-color: var(--fondo);
+  color: var(--negro);
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+/* Barra superior de navegación */
+.Navbar {
+  background-color: rgb(253, 253, 253);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 1%;
+}
+
+/* Enlaces del menú superior */
+.Navbar a {
+  margin: 0 10px;
+  font-family: var(--fuente-titulos);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.2;
+  color: #000000;
+}
+
+/* Evita márgenes laterales extras en el enlace del logo */
+.Navbar a:first-child {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.Navbar a:hover {
+  color: rgb(167, 167, 167);
+  font-weight: lighter;
+  font-style: italic;
+}
+
+/* Buscador dentro del Navbar */
+.Navbar input[type="search"] {
+  border-color: rgb(167, 167, 167);
+  width: 500px;
+  max-width: 100%;
+  padding: 8px 40px 8px 15px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline-color: #ccc;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  background-color: #dadada;
+  background-image: url(../img/Lupa.png);
+  background-position: right 15px center;
+  background-repeat: no-repeat;
+  background-size: 18px;
+}
+
+.Navbar input[type="search"]:hover {
+  outline-color: aquamarine;
+}
+
+/* Botones de Iniciar y Registrarse */
+.Navbar input[type="button"] {
+  padding: 10px 20px;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  outline: none;
+  border: 1px solid;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.Navbar input[type="button"].Iniciar {
+  background-color: #12da00;
+  color: white;
+  font-weight: bold;
+}
+
+.Navbar input[type="button"].Iniciar:hover {
+  background-color: #0fb900;
+  color: white;
+  font-weight: bold;
+}
+
+.Navbar input[type="button"].Registrarse {
+  background-color: #d3da00;
+  color: white;
+  font-weight: bold;
+}
+
+.Navbar input[type="button"].Registrarse:hover {
+  background-color: #bfc501;
+  color: white;
+  font-weight: bold;
+}
+
+.Navbar .botones {
+  display: flex;
+  gap: 10px;
+}
+
+/* Imagen y enlace del logo */
+.imagen_logo {
+  width: 160px;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  line-height: 0;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   MÓDULO DE LOGIN
+   ========================================================= */
+
+/* Contenedor principal dividido en imagen lateral y formulario */
+.login-container {
+  display: flex;
+  width: 90%;
+  max-width: 1000px;
+  min-height: 600px;
+  background: var(--blanco);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  margin: 60px auto;
+}
+
+/* --- SECCIÓN IZQUIERDA (IMAGEN) --- */
+.login-side-image {
+  flex: 1;
+  position: relative;
+  background: var(--negro);
+  display: none;
+}
+
+.login-side-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+}
+
+.image-content {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+  color: white;
+  z-index: 2;
+}
+
+/* Título principal sobre la imagen lateral (H1/H2) */
+.image-content h1,
+.image-content h2 {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h1);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.image-content h1 span,
+.image-content h2 span {
+  color: var(--verde-agro);
+}
+
+.image-content p {
+  font-size: var(--tam-texto);
+  line-height: 1.5;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+/* --- SECCIÓN DERECHA (FORMULARIO) --- */
+.login-form-side {
+  flex: 1;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Marca en la parte superior del formulario */
+.logo-login {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h3);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 36px;
+  text-decoration: none;
+  color: var(--negro);
+}
+
+.logo-login span {
+  color: var(--verde-agro);
+}
+
+/* Encabezado principal del login (H2/H3) */
+.login-form-side h2,
+.login-form-side h3 {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h2);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+/* Subtítulo de bienvenida */
+.subtitle {
+  color: var(--gris-texto);
+  font-size: var(--tam-texto);
+  line-height: 1.5;
+  margin-bottom: 35px;
+}
+
+/* --- INPUTS --- */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-weight: 700;
+  font-size: var(--tam-pequeno);
+  line-height: 1.3;
+  margin-bottom: 8px;
+  color: var(--negro);
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 20px;
+  border: 2px solid #f0f0f0;
+  border-radius: 12px;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  background: #fafafa;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-group input:focus {
+  border-color: var(--verde-agro);
+  background: var(--blanco);
+  box-shadow: 0 0 0 4px var(--verde-suave);
+}
+
+/* --- BOTÓN --- */
+.btn-login {
+  width: 100%;
+  padding: 16px;
+  background: var(--verde-agro);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--fuente-cuerpo);
+  font-weight: 700;
+  font-size: var(--tam-texto);
+  line-height: 1.2;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.3s;
+  margin-top: 10px;
+  box-shadow: 0 8px 20px rgba(6, 188, 103, 0.2);
+}
+
+.btn-login:hover {
+  background: #05a85c;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(6, 188, 103, 0.3);
+}
+
+/* --- ENLACES --- */
+.footer-links {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.footer-links a {
+  display: block;
+  text-decoration: none;
+  color: var(--gris-texto);
+  font-size: var(--tam-pequeno);
+  font-weight: 600;
+  margin-bottom: 12px;
+  transition: 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--verde-agro);
+}
+
+.btn-register-link {
+  color: var(--verde-agro) !important;
+  font-weight: 700 !important;
+}
+
+/* --- ERRORES --- */
+.flash-error {
+  background: #fff5f5;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: var(--tam-pequeno);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+  border: 1px solid #fecaca;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+/* Pie de página inferior */
+.pie-pagina {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  padding-top: 40px;
+  font-family: var(--fuente-cuerpo);
+}
+
+.contenedor-footer {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 30px 20px;
+  gap: 30px;
+}
+
+.columna-footer {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Título principal del footer (H3) */
+.columna-footer h3 {
+  color: #12da00;
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h3);
+  line-height: 1.25;
+  margin-bottom: 15px;
+}
+
+/* Subtítulos de columnas del footer (H4) */
+.columna-footer h4 {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h4);
+  line-height: 1.3;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #12da00;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.columna-footer p {
+  color: #cccccc;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.columna-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.columna-footer ul li {
+  margin-bottom: 10px;
+}
+
+.columna-footer ul li a {
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.columna-footer ul li a:hover {
+  color: #12da00;
+}
+
+.copyright-footer {
+  background-color: #111111;
+  text-align: center;
+  padding: 15px 20px;
+  border-top: 1px solid #333333;
+}
+
+.copyright-footer p {
+  margin: 0;
+  color: #888888;
+  font-size: var(--tam-pequeno);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (min-width: 900px) {
+  .login-side-image {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .login-container {
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    margin: 24px auto;
+  }
+
+  .login-form-side {
+    padding: 40px 24px;
+  }
+
+  /* Reduce el tamaño del título del formulario en móviles */
+  .login-form-side h2,
+  .login-form-side h3 {
+    font-size: 24px;
+  }
+}

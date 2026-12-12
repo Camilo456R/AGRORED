@@ -1,6 +1,6 @@
 <?php
 header("Content-Type: application/json; charset=utf-8");
-require_once "conexion.php";
+require_once "Conexion.php";
 
 $metodo = $_SERVER["REQUEST_METHOD"];
 
@@ -13,16 +13,21 @@ try {
             $consulta = $conexion->prepare($sql);
             $consulta->execute([":id" => $_GET["id_producto"]]);
             $resultado = $consulta->fetch(PDO::FETCH_ASSOC);
-
-            echo json_encode($resultado);
+        } elseif (isset($_GET["id_usuario"])) {
+            $sql = "SELECT id_producto, id_usuario, nombre, estado_producto, descripccion, stock, precio 
+                    FROM productos 
+                    WHERE id_usuario = :id_usuario";
+            $consulta = $conexion->prepare($sql);
+            $consulta->execute([":id_usuario" => $_GET["id_usuario"]]);
+            $resultado = $consulta->fetchAll(PDO::FETCH_ASSOC);
         } else {
             $sql = "SELECT id_producto, id_usuario, nombre, estado_producto, descripccion, stock, precio 
                     FROM productos";
-            $consulta = $conexion->query($sql);
+            $consulta = $conexion->prepare($sql);
+            $consulta->execute();
             $resultado = $consulta->fetchAll(PDO::FETCH_ASSOC);
-
-            echo json_encode($resultado);
         }
+        echo json_encode($resultado);
 
     } elseif ($metodo === "POST") {
         $datos = json_decode(file_get_contents("php://input"), true);

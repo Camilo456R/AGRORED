@@ -1,0 +1,35 @@
+### CONSULTAR TODAS LAS FACTURAS
+GET http://localhost/Factura_Carrito/factura.php
+Accept: application/json
+
+
+### REGISTRAR FACTURA (con fecha)
+POST http://localhost/Factura_Carrito/factura.php
+Content-Type: application/json
+
+{
+  "id_pedido": 1,
+  "id_pago": 1,
+  "fecha_emision": "2026-11-22"
+}
+
+### REGISTRAR FACTURA (solo campos obligatorios, la fecha será la de hoy)
+POST http://localhost/Factura_Carrito/factura.php
+Content-Type: application/json
+
+{
+  "id_pedido": 2,
+  "id_pago": 2
+}
+
+### ACTUALIZAR FACTURA
+PUT http://localhost/Factura_Carrito/factura.php?id_factura=1
+Content-Type: application/json
+
+{
+  "fecha_emision": "2026-11-23"
+}
+
+### ELIMINAR FACTURA
+DELETE http://localhost/Factura_Carrito/factura.php?id_factura=6
+Accept: application/json

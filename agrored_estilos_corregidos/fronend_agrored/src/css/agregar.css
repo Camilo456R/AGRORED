@@ -1,0 +1,449 @@
+/* =========================================================
+   VARIABLES GLOBALES DE DISEÑO Y TIPOGRAFÍA
+   ========================================================= */
+:root {
+  /* Colores principales de AGRORED */
+  --verde-agro: hsl(152, 94%, 38%);
+  --verde-suave: #e8f7ee;
+  --amarillo-agro: #f9d71c;
+  --negro: #1a1a1a;
+  --blanco: #ffffff;
+  --gris-texto: #555555;
+  --fondo: #f4f7f6;
+  --radio: 16px;
+  --green-bright: #8de37d;
+  --green-mid: #3a9d3a;
+  --green-dark: #1e7a1e;
+
+  /* Familias tipográficas */
+  --fuente-titulos: "Arial Black", Arial, sans-serif;
+  --fuente-cuerpo: Arial, Helvetica, sans-serif;
+
+  /* Escala de tamaños para títulos y textos */
+  --tam-h1: 28px;       /* Título principal de la tarjeta/formulario */
+  --tam-h2: 22px;       /* Subtítulo o marca destacada */
+  --tam-h3: 18px;       /* Título de columna en el footer */
+  --tam-h4: 15px;       /* Subencabezados secundarios */
+  --tam-texto: 14px;    /* Texto normal de campos, párrafos y enlaces */
+  --tam-pequeno: 12px;  /* Mensajes de error, ayudas y copyright */
+}
+
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+   ========================================================= */
+
+/* Aplica box-sizing, margen y relleno base a todos los elementos */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fondo con degradado verde y tipografía base de la vista */
+body {
+  min-height: 100vh;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  line-height: 1.5;
+  background: linear-gradient(
+    180deg,
+    var(--green-bright) 0%,
+    var(--green-mid) 30%,
+    var(--green-dark) 100%
+  );
+  color: var(--negro);
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+/* Barra superior de navegación */
+.Navbar {
+  background-color: rgb(253, 253, 253);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 1%;
+}
+
+/* Enlaces del menú superior */
+.Navbar a {
+  margin: 0 10px;
+  font-family: var(--fuente-titulos);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.2;
+  color: rgb(0, 0, 0);
+}
+
+/* Mantiene el enlace del logo sin márgenes laterales extras */
+.Navbar a:first-child {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+/* Efecto hover en los enlaces de navegación */
+.Navbar a:hover {
+  color: rgb(167, 167, 167);
+  font-weight: lighter;
+  font-style: italic;
+}
+
+/* Campo de búsqueda dentro del Navbar */
+.Navbar input[type="search"] {
+  border-color: rgb(167, 167, 167);
+  width: 500px;
+  max-width: 100%;
+  padding: 8px 40px 8px 15px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline-color: #ccc;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  background-color: #dadada;
+  background-image: url(../img/Lupa.png);
+  background-position: right 15px center;
+  background-repeat: no-repeat;
+  background-size: 18px;
+}
+
+.Navbar input[type="search"]:hover {
+  outline-color: aquamarine;
+}
+
+/* Botones de acción del Navbar */
+.Navbar input[type="button"] {
+  padding: 10px 20px;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  outline: none;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.Navbar input[type="button"].Iniciar {
+  background-color: #12da00;
+  color: var(--blanco);
+}
+
+.Navbar input[type="button"].Iniciar:hover {
+  background-color: #0fb900;
+  color: var(--blanco);
+}
+
+.Navbar input[type="button"].Registrarse {
+  background-color: #d3da00;
+  color: var(--blanco);
+}
+
+.Navbar input[type="button"].Registrarse:hover {
+  background-color: #bfc501;
+  color: var(--blanco);
+}
+
+.Navbar .botones {
+  display: flex;
+  gap: 10px;
+}
+
+/* Imagen y contenedor del logo */
+.imagen_logo {
+  width: 160px;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  line-height: 0;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   FORMULARIO - REGISTRAR / MODIFICAR PRODUCTO
+   ========================================================= */
+
+/* Contenedor centrado del formulario */
+.form-wrapper {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+/* Tarjeta contenedora del formulario */
+.card {
+  background: #d9d9d9;
+  border-radius: 60px;
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 40px 45px;
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+/* Logo o título de marca dentro de la tarjeta */
+.logo {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h2);
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--negro);
+  margin: 10px auto 20px;
+  letter-spacing: 0.5px;
+  display: block;
+}
+
+.logo .red {
+  color: var(--verde-agro);
+}
+
+/* Título principal del formulario (H1) */
+.card h1 {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h1);
+  line-height: 1.2;
+  color: var(--negro);
+  margin: 0 0 25px;
+  font-weight: bold;
+}
+
+/* Campos de entrada y área de texto */
+.field {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #f2f2f2;
+  padding: 12px 14px;
+  font-size: var(--tam-texto);
+  line-height: 1.4;
+  color: var(--gris-texto);
+  margin-bottom: 16px;
+  font-family: var(--fuente-cuerpo);
+  text-align: left;
+}
+
+input.field {
+  min-height: 40px;
+}
+
+textarea.field {
+  resize: none;
+  height: 90px;
+}
+
+.field::placeholder {
+  color: var(--gris-texto);
+  font-size: var(--tam-texto);
+}
+
+/* Zona interactiva para cargar imagen */
+.campo-imagen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  min-height: 90px;
+  border-radius: 8px;
+  background: #f2f2f2;
+  border: 2px dashed #bdbdbd;
+  margin-bottom: 16px;
+  padding: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.campo-imagen:hover {
+  border-color: var(--verde-agro);
+  background: var(--verde-suave);
+}
+
+/* Texto guía dentro del selector de imagen */
+.texto-dropzone {
+  font-size: var(--tam-pequeno);
+  line-height: 1.4;
+  color: var(--gris-texto);
+  font-family: var(--fuente-cuerpo);
+  pointer-events: none;
+}
+
+/* Vista previa de la imagen seleccionada */
+.preview-imagen {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* Estados visuales de validación */
+.campo-imagen.campo-invalido {
+  border-color: #e74c3c;
+  background: #fdecea;
+}
+
+.field.campo-invalido {
+  border: 2px solid #e74c3c;
+  background: #fdecea;
+}
+
+/* Mensaje de error debajo de cada campo */
+.error {
+  display: block;
+  min-height: 16px;
+  color: #e74c3c;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-pequeno);
+  line-height: 1.35;
+  text-align: left;
+  margin-top: -12px;
+  margin-bottom: 10px;
+}
+
+/* Mensaje de confirmación */
+.mensaje-exito {
+  display: none;
+  color: var(--verde-agro);
+  background: var(--verde-suave);
+  border-radius: 8px;
+  padding: 10px;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.mensaje-exito.mostrar {
+  display: block;
+}
+
+/* Botón principal de envío */
+button.crear {
+  background: var(--verde-agro);
+  color: var(--blanco);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h3);
+  font-weight: bold;
+  line-height: 1.2;
+  padding: 16px 0;
+  width: 100%;
+  margin-top: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+}
+
+button.crear:hover {
+  filter: brightness(0.9);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+/* Pie de página general */
+.pie-pagina {
+  background-color: #111111;
+  color: var(--blanco);
+  padding: 40px 60px 20px;
+  font-family: var(--fuente-cuerpo);
+}
+
+/* Contenedor de columnas del footer */
+.contenedor-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Títulos de marca y columnas del footer (H3 y H4) */
+.columna-footer h3,
+.columna-footer h4 {
+  margin-bottom: 15px;
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h3);
+  line-height: 1.25;
+}
+
+/* Párrafos descriptivos del footer */
+.columna-footer p {
+  max-width: 300px;
+  font-size: var(--tam-texto);
+  line-height: 1.5;
+  color: #cccccc;
+  font-family: var(--fuente-cuerpo);
+  font-weight: normal;
+}
+
+.columna-footer ul {
+  list-style: none;
+}
+
+.columna-footer ul li {
+  margin-bottom: 8px;
+}
+
+/* Enlaces del footer */
+.columna-footer ul li a {
+  color: #cccccc;
+  text-decoration: none;
+  font-size: var(--tam-texto);
+  line-height: 1.4;
+  font-family: var(--fuente-cuerpo);
+  font-weight: normal;
+}
+
+.columna-footer ul li a:hover {
+  color: var(--verde-agro);
+}
+
+/* Franja inferior de derechos de autor */
+.copyright-footer {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #333333;
+  font-size: var(--tam-pequeno);
+  line-height: 1.4;
+  color: #999999;
+}
+
+/* =========================================================
+   RESPONSIVE (MÓVILES)
+   ========================================================= */
+@media (max-width: 600px) {
+  /* Ajusta el tamaño del título principal en pantallas pequeñas */
+  .card h1 {
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 24px 20px 32px;
+    border-radius: 32px;
+  }
+
+  .pie-pagina {
+    padding: 32px 20px 18px;
+  }
+}

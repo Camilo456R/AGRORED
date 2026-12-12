@@ -2,7 +2,7 @@
 $servidor = "localhost";
 $usuario = "root";
 $password = "";
-$base_datos = "agrored_normalizado_3_t";
+$base_datos = "agrored_normalizado_3_t (6)";
 
 
 try {

@@ -1,6 +1,18 @@
 <?php
-header("Content-Type: application/json; charset=utf-8");
+
+header("Access-Control-Allow-Origin: http://localhost:5173");
+header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
+header("Content-Type: application/json; charset=UTF-8");
+
+// Atender la solicitud de comprobación CORS
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit;
+}
+
 require_once "Conexion.php";
+require_once __DIR__ . "/codigo_verificacion.php";
 
 $metodo = $_SERVER["REQUEST_METHOD"];
 
@@ -34,10 +46,54 @@ try {
             empty($datos["P_nombre"]) ||
             empty($datos["P_apellido"]) ||
             empty($datos["correo"]) ||
-            empty($datos["contrasena"])
+            empty($datos["contrasena"]) ||
+            empty($datos["codigo_verificacion"]) ||
+            empty($datos["token_verificacion"])
         ) {
             http_response_code(400);
-            echo json_encode(["error" => "Faltan datos obligatorios (P_nombre, P_apellido, correo, contrasena)"]);
+            echo json_encode(["error" => "Faltan datos obligatorios o el código de verificación"]);
+            exit;
+        }
+
+        // Validar token firmado y código ingresado
+        $claveSecreta = "agrored_clave_secreta_cambiala_2026";
+        $partesToken = explode(".", (string) $datos["token_verificacion"]);
+
+        if (count($partesToken) !== 2) {
+            http_response_code(400);
+            echo json_encode(["error" => "Token de verificación inválido"]);
+            exit;
+        }
+
+        [$payloadB64, $firmaRecibida] = $partesToken;
+        $firmaEsperada = hash_hmac("sha256", $payloadB64, $claveSecreta);
+
+        if (!hash_equals($firmaEsperada, $firmaRecibida)) {
+            http_response_code(400);
+            echo json_encode(["error" => "La firma de verificación no es válida"]);
+            exit;
+        }
+
+        $payload = json_decode(base64_decode($payloadB64), true);
+        $codigoIngresado = strtoupper(trim((string) $datos["codigo_verificacion"]));
+        $correoFormulario = strtolower(trim((string) $datos["correo"]));
+
+        if (
+            !is_array($payload) ||
+            empty($payload["expira"]) ||
+            time() > (int) $payload["expira"]
+        ) {
+            http_response_code(400);
+            echo json_encode(["error" => "El código de verificación ha expirado. Solicita uno nuevo"]);
+            exit;
+        }
+
+        if (
+            ($payload["correo"] ?? "") !== $correoFormulario ||
+            ($payload["codigo"] ?? "") !== $codigoIngresado
+        ) {
+            http_response_code(400);
+            echo json_encode(["error" => "El código de verificación es incorrecto"]);
             exit;
         }
 
@@ -55,7 +111,7 @@ try {
             ":S_apellido"       => $datos["S_apellido"] ?? null,
             ":correo"           => $datos["correo"],
             ":celular"          => $datos["celular"] ?? null,
-            ":contrasena"       => password_hash($datos["contrasena"], PASSWORD_BCRYPT), 
+            ":contrasena"       => password_hash($datos["contrasena"], PASSWORD_BCRYPT),
             ":tip_documento"    => $datos["tip_documento"] ?? null,
             ":numero_documento" => $datos["numero_documento"] ?? null,
             ":rol"              => $datos["rol"] ?? "cliente",
@@ -70,84 +126,6 @@ try {
             "mensaje" => "Usuario registrado correctamente",
             "id_usuario" => $conexion->lastInsertId()
         ]);
-    }
-
-      elseif ($metodo === "PUT") {
-
-        $datos = json_decode(file_get_contents("php://input"), true);
-
-        if (!is_array($datos) || empty($datos["id_usuario"])) {
-            http_response_code(400);
-            echo json_encode([
-                "error" => "Debe proporcionar el id_usuario para actualizar"
-            ], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
-
-       
-        $verificar = $conexion->prepare("SELECT * FROM usuario WHERE id_usuario = :id");
-        $verificar->execute([":id" => $datos["id_usuario"]]);
-        $usuarioActual = $verificar->fetch(PDO::FETCH_ASSOC);
-
-        if (!$usuarioActual) {
-            http_response_code(404);
-            echo json_encode([
-                "error" => "El id_usuario no existe en la base de datos"
-            ], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
-
-     
-        $contrasenaFinal = !empty($datos["contrasena"]) 
-            ? password_hash($datos["contrasena"], PASSWORD_BCRYPT) 
-            : $usuarioActual["contrasena"];
-
-     
-        $sql = "UPDATE usuario SET 
-                    P_nombre = :P_nombre,
-                    S_nombre = :S_nombre,
-                    P_apellido = :P_apellido,
-                    S_apellido = :S_apellido,
-                    correo = :correo,
-                    celular = :celular,
-                    contrasena = :contrasena,
-                    tip_documento = :tip_documento,
-                    numero_documento = :numero_documento,
-                    rol = :rol,
-                    direccion = :direccion,
-                    departamento = :departamento,
-                    municipio = :municipio,
-                    codigo_postal = :codigo_postal
-                WHERE id_usuario = :id_usuario";
-
-        $consulta = $conexion->prepare($sql);
-        $consulta->execute([
-            ":id_usuario"       => $datos["id_usuario"],
-            ":P_nombre"         => $datos["P_nombre"] ?? $usuarioActual["P_nombre"],
-            ":S_nombre"         => array_key_exists("S_nombre", $datos) ? $datos["S_nombre"] : $usuarioActual["S_nombre"],
-            ":P_apellido"       => $datos["P_apellido"] ?? $usuarioActual["P_apellido"],
-            ":S_apellido"       => array_key_exists("S_apellido", $datos) ? $datos["S_apellido"] : $usuarioActual["S_apellido"],
-            ":correo"           => $datos["correo"] ?? $usuarioActual["correo"],
-            ":celular"          => array_key_exists("celular", $datos) ? $datos["celular"] : $usuarioActual["celular"],
-            ":contrasena"       => $contrasenaFinal,
-            ":tip_documento"    => array_key_exists("tip_documento", $datos) ? $datos["tip_documento"] : $usuarioActual["tip_documento"],
-            ":numero_documento" => array_key_exists("numero_documento", $datos) ? $datos["numero_documento"] : $usuarioActual["numero_documento"],
-            ":rol"              => $datos["rol"] ?? $usuarioActual["rol"],
-            ":direccion"        => array_key_exists("direccion", $datos) ? $datos["direccion"] : $usuarioActual["direccion"],
-            ":departamento"     => array_key_exists("departamento", $datos) ? $datos["departamento"] : $usuarioActual["departamento"],
-            ":municipio"        => array_key_exists("municipio", $datos) ? $datos["municipio"] : $usuarioActual["municipio"],
-            ":codigo_postal"    => array_key_exists("codigo_postal", $datos) ? $datos["codigo_postal"] : $usuarioActual["codigo_postal"]
-        ]);
-
-        if ($consulta->rowCount() > 0) {
-            echo json_encode([
-                "mensaje" => "Usuario actualizado correctamente"
-            ], JSON_UNESCAPED_UNICODE);
-        } else {
-            echo json_encode([
-                "mensaje" => "El usuario existe, pero no hubo cambios porque los datos son iguales."
-            ], JSON_UNESCAPED_UNICODE);
-        }
     }
 
     elseif ($metodo === "DELETE") {

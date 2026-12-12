@@ -1,0 +1,679 @@
+/* ============================================================
+   VARIABLES GLOBALES DE DISEÑO Y TIPOGRAFÍA
+   ============================================================ */
+:root {
+  /* Colores principales de AGRORED */
+  --verde-agro: hsl(152, 94%, 38%);
+  --verde-suave: #e8f7ee;
+  --amarillo-agro: #f9d71c;
+  --negro: #1a1a1a;
+  --blanco: #ffffff;
+  --gris-texto: #555555;
+  --fondo: #f4f7f6;
+  --radio: 16px;
+  --green-bright: #8de37d;
+  --green-mid: #3a9d3a;
+  --green-dark: #1e7a1e;
+
+  /* Familias tipográficas */
+  --fuente-titulos: "Arial Black", Arial, sans-serif;
+  --fuente-cuerpo: Arial, Helvetica, sans-serif;
+
+  /* Escala de tamaños para títulos y textos */
+  --tam-h1: 36px;       /* Título principal de la vista */
+  --tam-h2: 20px;       /* Subtítulo de sección / formulario */
+  --tam-h3: 16px;       /* Título de tarjeta o columna del footer */
+  --tam-h4: 15px;       /* Subencabezado secundario en footer */
+  --tam-texto: 14px;    /* Texto normal de párrafos, tablas y formularios */
+  --tam-pequeno: 12px;  /* Etiquetas, badges y textos auxiliares */
+}
+
+/* Aplica box-sizing a todos los elementos para evitar desbordes */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Contenedor principal de la vista de administración de categorías */
+.adm-cate-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  line-height: 1.5;
+  background: linear-gradient(180deg, #8de37d 0%, #3a9d3a 30%, #1e7a1e 100%);
+}
+
+/* ============================================================
+   NAVBAR (IGUAL A MENU ADMIN)
+   ============================================================ */
+.Navbar {
+  background-color: rgb(253, 253, 253);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 0;
+  padding: 1%;
+}
+
+/* Enlaces del menú superior */
+.Navbar a {
+  margin: 0 10px;
+  font-family: var(--fuente-titulos);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+}
+
+.Navbar a:first-child {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.Navbar a:hover {
+  color: rgb(167, 167, 167);
+  font-weight: lighter;
+  font-style: italic;
+}
+
+/* Buscador en la barra de navegación */
+.Navbar input[type="search"] {
+  border-color: rgb(167, 167, 167);
+  width: 500px;
+  max-width: 100%;
+  padding: 8px 40px 8px 15px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline-color: #ccc;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  background-color: #dadada;
+  background-image: url(../img/Lupa.png);
+  background-position: right 15px center;
+  background-repeat: no-repeat;
+  background-size: 18px;
+}
+
+.Navbar input[type="search"]:hover {
+  outline-color: aquamarine;
+}
+
+/* Botones de Iniciar y Registrarse */
+.Navbar input[type="button"] {
+  padding: 10px 20px;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  outline: none;
+  border: 1px solid;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.Navbar input[type="button"].Iniciar {
+  background-color: #12da00;
+  color: white;
+}
+
+.Navbar input[type="button"].Iniciar:hover {
+  background-color: #0fb900;
+  color: white;
+}
+
+.Navbar input[type="button"].Registrarse {
+  background-color: #d3da00;
+  color: white;
+}
+
+.Navbar input[type="button"].Registrarse:hover {
+  background-color: #bfc501;
+  color: white;
+}
+
+.Navbar .botones {
+  display: flex;
+  gap: 10px;
+}
+
+.imagen_logo {
+  width: 160px;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  line-height: 0;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   CONTENIDO PRINCIPAL CON DEGRADADO VERDE
+   ============================================================ */
+.adm-main {
+  flex: 1;
+  background: linear-gradient(180deg, #8de37d 0%, #3a9d3a 30%, #1e7a1e 100%);
+  padding: 20px 24px 48px;
+}
+
+.adm-contenedor {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* Migas de pan / ruta actual */
+.adm-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.88);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: var(--tam-pequeno);
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 14px;
+}
+
+/* Encabezado principal de la sección (H1 + descripción) */
+.adm-hero-card {
+  background: linear-gradient(90deg, #ffffff 60%, #e7f8ea 100%);
+  border-radius: 14px;
+  padding: 22px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  margin-bottom: 18px;
+}
+
+/* Título principal (H1): grande, con peso fuerte y altura de línea compacta */
+.adm-hero-card h1 {
+  margin: 0 0 6px;
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h1);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #111827;
+}
+
+/* Descripción breve bajo el H1 */
+.adm-hero-card p {
+  margin: 0;
+  font-size: var(--tam-texto);
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.adm-btn-nueva {
+  border: none;
+  border-radius: 8px;
+  background-color: #16a34a;
+  color: #ffffff;
+  font-family: var(--fuente-cuerpo);
+  font-weight: 700;
+  font-size: var(--tam-texto);
+  padding: 10px 18px;
+  cursor: pointer;
+}
+
+.adm-btn-nueva:hover {
+  background-color: #15803d;
+}
+
+/* Mensaje de aviso o alerta */
+.adm-alerta {
+  background-color: #ffffff;
+  border-left: 4px solid #16a34a;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  font-size: var(--tam-texto);
+  font-weight: 700;
+  color: #14532d;
+}
+
+/* ============================================================
+   FORMULARIO CREAR / EDITAR
+   ============================================================ */
+.adm-form-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.adm-form-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+/* Subtítulo de formulario (H2): menor que H1, claro y destacado */
+.adm-form-titulo h2 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h2);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111827;
+}
+
+.adm-btn-link-cerrar {
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  font-size: var(--tam-pequeno);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.adm-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Etiqueta de campo de formulario */
+.adm-campo label {
+  font-size: var(--tam-pequeno);
+  font-weight: 700;
+  color: #374151;
+}
+
+.adm-campo input,
+.adm-campo select {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  background-color: #ffffff;
+}
+
+.adm-form-acciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.adm-btn-guardar {
+  border: none;
+  border-radius: 8px;
+  background-color: #16a34a;
+  color: #ffffff;
+  font-size: var(--tam-texto);
+  font-weight: 700;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+.adm-btn-cancelar {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #111827;
+  font-size: var(--tam-texto);
+  font-weight: 700;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+/* ============================================================
+   TOOLBAR (TABS + BUSCADOR TABLA)
+   ============================================================ */
+.adm-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.adm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Pestañas de filtro */
+.adm-tab {
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #111827;
+  font-weight: 700;
+  font-size: var(--tam-pequeno);
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.adm-tab.activa {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+/* Buscador rápido de la tabla */
+.adm-buscador-tabla {
+  width: 240px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-pequeno);
+}
+
+/* ============================================================
+   TABLA DE CATEGORÍAS
+   ============================================================ */
+.adm-tabla-wrapper {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.adm-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+/* Encabezados de columna de la tabla */
+.adm-tabla th {
+  text-align: left;
+  font-size: var(--tam-pequeno);
+  font-weight: 700;
+  color: #374151;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #fafafa;
+}
+
+.adm-th-acciones {
+  text-align: right !important;
+}
+
+/* Celdas de datos de la tabla */
+.adm-tabla td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: var(--tam-texto);
+  color: #1f2937;
+  vertical-align: middle;
+}
+
+.adm-celda-centro {
+  text-align: center !important;
+  padding: 24px !important;
+  color: #6b7280 !important;
+}
+
+.adm-thumb {
+  width: 52px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Nombre de categoría dentro de la tabla */
+.adm-nombre-cat {
+  font-weight: 700;
+  font-size: var(--tam-h3);
+  color: #111827;
+}
+
+/* Identificador o slug secundario */
+.adm-slug-cat {
+  font-size: var(--tam-pequeno);
+  color: #6b7280;
+}
+
+/* Etiqueta de estado (Activa / Inactiva) */
+.adm-badge-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: var(--tam-pequeno);
+  font-weight: 700;
+}
+
+.adm-badge-estado.activa {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.adm-badge-estado.inactiva {
+  background-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.adm-acciones-fila {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.adm-btn-editar {
+  border: none;
+  border-radius: 6px;
+  background-color: #16a34a;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: var(--tam-pequeno);
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.adm-btn-editar:hover {
+  background-color: #15803d;
+}
+
+.adm-btn-eliminar {
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  background-color: #fee2e2;
+  color: #dc2626;
+  font-weight: 700;
+  font-size: var(--tam-pequeno);
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.adm-btn-eliminar:hover {
+  background-color: #fecaca;
+}
+
+/* ============================================================
+   PAGINACIÓN
+   ============================================================ */
+.adm-paginacion-bar {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.adm-conteo-texto {
+  font-size: var(--tam-pequeno);
+  color: #4b5563;
+}
+
+.adm-paginacion-botones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.adm-paginacion-botones button {
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  color: #111827;
+  font-size: var(--tam-pequeno);
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.adm-paginacion-botones button.activa {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.adm-paginacion-botones button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   FOOTER (IGUAL A MENU ADMIN)
+   ============================================================ */
+.pie-pagina {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  padding-top: 40px;
+  font-family: var(--fuente-cuerpo);
+}
+
+.contenedor-footer {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 30px 20px;
+  gap: 30px;
+}
+
+.columna-footer {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Título principal del footer (H3) */
+.columna-footer h3 {
+  color: #12da00;
+  font-family: var(--fuente-titulos);
+  font-size: 22px;
+  line-height: 1.25;
+  margin-bottom: 15px;
+}
+
+/* Subtítulos de columnas del footer (H4) */
+.columna-footer h4 {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h3);
+  line-height: 1.3;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #12da00;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.columna-footer p {
+  color: #cccccc;
+  line-height: 1.6;
+  font-size: var(--tam-texto);
+}
+
+.columna-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.columna-footer ul li {
+  margin-bottom: 10px;
+}
+
+.columna-footer ul li a {
+  color: #cccccc;
+  text-decoration: none;
+  font-size: var(--tam-texto);
+  transition: color 0.3s ease;
+}
+
+.columna-footer ul li a:hover {
+  color: #12da00;
+}
+
+.copyright-footer {
+  background-color: #111111;
+  text-align: center;
+  padding: 15px 20px;
+  border-top: 1px solid #333333;
+}
+
+.copyright-footer p {
+  margin: 0;
+  color: #888888;
+  font-size: 13px;
+}
+
+/* ============================================================
+   RESPONSIVE (MÓVILES Y PANTALLAS PEQUEÑAS)
+   ============================================================ */
+@media (max-width: 768px) {
+  .Navbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .Navbar input[type="search"],
+  .adm-buscador-tabla {
+    width: 100%;
+  }
+
+  .adm-main {
+    padding: 16px 12px 36px;
+  }
+
+  .adm-hero-card {
+    padding: 18px;
+  }
+
+  /* Reduce el tamaño del H1 en pantallas pequeñas para que no se desborde */
+  .adm-hero-card h1 {
+    font-size: 26px;
+  }
+
+  /* Ajusta el H2 del formulario en móvil */
+  .adm-form-titulo h2 {
+    font-size: 18px;
+  }
+
+  .adm-btn-nueva {
+    width: 100%;
+  }
+}

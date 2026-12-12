@@ -1,0 +1,32 @@
+###  GET - Consultar todos los carritos con su total
+GET http://localhost/Carrito_detalle/carrito.php
+Accept: application/json
+
+###  GET - Consultar un carrito específico
+GET http://localhost/Carrito_detalle/carrito.php?id_carrito=1
+Accept: application/json
+
+###  GET - Consultar los carritos de un usuario
+GET http://localhost/Carrito_detalle/carrito.php?id_usuario=3
+Accept: application/json
+
+###  POST - Crear un nuevo carrito
+POST http://localhost/Carrito_detalle/carrito.php
+Content-Type: application/json
+
+{
+  "id_usuario": 3,
+  "estado": "activo"
+}
+
+###  PUT - Actualizar el estado de un carrito
+PUT http://localhost/Carrito_detalle/carrito.php?id_carrito=1
+Content-Type: application/json
+
+{
+  "estado": "comprado"
+}
+
+###  DELETE - Eliminar un carrito
+DELETE http://localhost/Carrito_detalle/carrito.php?id_carrito=4
+Accept: application/json

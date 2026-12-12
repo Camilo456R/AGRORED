@@ -1,0 +1,695 @@
+/* =========================================================
+   1. VARIABLES · PALETA Y TIPOGRAFÍA AGRORED (PRODUCTOS)
+   ========================================================= */
+:root {
+  /* Colores y degradados principales */
+  --fondo-degradado: linear-gradient(180deg, #8de37d 0%, #3a9d3a 30%, #1e7a1e 100%);
+  --verde-lima: #12da00;
+  --verde-lima-hover: #0fb900;
+  --verde-accion: #008a05;
+  --verde-bosque: #14532d;
+  --verde-menta: #dcfce7;
+  --amarillo-lima: #d3da00;
+  --amarillo-lima-hover: #bfc501;
+
+  /* Superficies y bordes */
+  --recuadro-hero: rgba(14, 72, 29, 0.52);
+  --recuadro-cat: rgba(14, 72, 29, 0.6);
+  --borde-verde-claro: rgba(220, 252, 231, 0.36);
+
+  /* Neutros y textos */
+  --blanco: #ffffff;
+  --negro-suave: #111827;
+  --gris-texto: #4b5563;
+  --gris-borde: #e5e7eb;
+
+  /* Radios y sombras */
+  --radio-lg: 20px;
+  --radio-md: 14px;
+  --radio-pill: 999px;
+
+  --sombra-suave: 0 8px 22px rgba(9, 45, 18, 0.18);
+  --sombra-card: 0 10px 24px rgba(9, 45, 18, 0.16);
+  --sombra-hover: 0 16px 32px rgba(9, 45, 18, 0.28);
+
+  /* Alertas estandarizadas */
+  --alerta-exito-bg: #dcfce7;
+  --alerta-exito-txt: #14532d;
+  --alerta-exito-borde: #22c55e;
+
+  --alerta-error-bg: #fee2e2;
+  --alerta-error-txt: #991b1b;
+  --alerta-error-borde: #ef4444;
+
+  --alerta-aviso-bg: #fef3c7;
+  --alerta-aviso-txt: #92400e;
+  --alerta-aviso-borde: #f59e0b;
+
+  /* Familias tipográficas */
+  --fuente-titulos: "Arial Black", Arial, sans-serif;
+  --fuente-cuerpo: Arial, Helvetica, sans-serif;
+
+  /* Escala de tamaños para títulos y textos */
+  --tam-h1: 36px;       /* Título principal de sección */
+  --tam-h2: 22px;       /* Subtítulos de categorías y footer */
+  --tam-h3: 17.5px;     /* Títulos de tarjeta de producto y subencabezados */
+  --tam-texto: 15px;    /* Texto normal de párrafos, controles y descripciones */
+  --tam-pequeno: 13px;  /* Etiquetas, precios compactos, botones y copyright */
+}
+
+/* =========================================================
+   2. CONFIGURACIÓN BASE
+   ========================================================= */
+
+/* Aplica box-sizing, márgenes y rellenos base a todos los elementos */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Tipografía y fondo base de la vista */
+body {
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  background: var(--fondo-degradado);
+  color: var(--negro-suave);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   3. NAVBAR
+   ========================================================= */
+
+/* Barra superior de navegación */
+.Navbar {
+  width: 100%;
+  min-height: 82px;
+  background-color: #fdfdfd;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12px 4%;
+  gap: 18px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  position: relative;
+  z-index: 10;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  line-height: 0;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.imagen_logo {
+  width: 160px;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+
+/* Enlaces del menú superior */
+.Navbar a {
+  font-family: var(--fuente-titulos);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.2;
+  color: #000000;
+  transition: color 0.25s ease;
+}
+
+.Navbar a:hover {
+  color: #a7a7a7;
+}
+
+.Navbar a:first-child {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+/* Buscador dentro del Navbar */
+.Navbar input[type="search"] {
+  width: 360px;
+  max-width: 100%;
+  padding: 9px 40px 9px 16px;
+  border-radius: 20px;
+  border: 1px solid #a7a7a7;
+  outline: none;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-texto);
+  color: #111827;
+  background-color: #dadada;
+  background-image: url(../img/Lupa.png);
+  background-position: right 14px center;
+  background-repeat: no-repeat;
+  background-size: 18px;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.Navbar input[type="search"]:focus {
+  border-color: var(--verde-accion);
+  background-color: var(--blanco);
+}
+
+.Navbar .botones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botones de Iniciar y Registrarse */
+.Navbar input[type="button"] {
+  padding: 10px 20px;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-pequeno);
+  border: none;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.Navbar input[type="button"].Iniciar {
+  background-color: var(--verde-lima);
+  color: var(--blanco);
+}
+
+.Navbar input[type="button"].Iniciar:hover {
+  background-color: var(--verde-lima-hover);
+  transform: translateY(-1px);
+}
+
+.Navbar input[type="button"].Registrarse {
+  background-color: var(--amarillo-lima);
+  color: var(--blanco);
+}
+
+.Navbar input[type="button"].Registrarse:hover {
+  background-color: var(--amarillo-lima-hover);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   4. SECCIÓN DE PRODUCTOS Y ALERTAS
+   ========================================================= */
+
+/* Contenedor principal de productos */
+.seccion-categorias {
+  background: var(--fondo-degradado);
+  padding: 44px 24px 68px;
+  width: 100%;
+  min-height: calc(100vh - 82px);
+}
+
+/* Mensajes de alerta estandarizados */
+.alerta-agro {
+  max-width: 1100px;
+  margin: 0 auto 22px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: var(--tam-texto);
+  font-weight: bold;
+  border-left: 4px solid transparent;
+  box-shadow: var(--sombra-suave);
+}
+
+.alerta-agro--exito {
+  background-color: var(--alerta-exito-bg);
+  color: var(--alerta-exito-txt);
+  border-left-color: var(--alerta-exito-borde);
+}
+
+.alerta-agro--error {
+  background-color: var(--alerta-error-bg);
+  color: var(--alerta-error-txt);
+  border-left-color: var(--alerta-error-borde);
+}
+
+.alerta-agro--aviso {
+  background-color: var(--alerta-aviso-bg);
+  color: var(--alerta-aviso-txt);
+  border-left-color: var(--alerta-aviso-borde);
+}
+
+/* =========================================================
+   5. RECUADRO PRINCIPAL (INTEGRADO AL DEGRADADO VERDE)
+   ========================================================= */
+
+/* Encabezado hero de la sección de productos */
+.titulo-categorias {
+  max-width: 920px;
+  margin: 0 auto 40px;
+  padding: 26px 28px;
+  text-align: center;
+  background-color: var(--recuadro-hero);
+  border: 1px solid var(--borde-verde-claro);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-suave);
+}
+
+/* Título principal del recuadro (H1/H2 principal) */
+.titulo-categorias h1,
+.titulo-categorias h2 {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h1);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  color: var(--blanco);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+/* Descripción del recuadro principal */
+.titulo-categorias p {
+  font-size: var(--tam-texto);
+  line-height: 1.55;
+  color: var(--verde-menta);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   6. RECUADROS DE CATEGORÍAS (VERDURAS, FRUTAS, GRANOS)
+   ========================================================= */
+
+/* Barra de encabezado para cada grupo de categoría */
+.icono-categorias {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1100px;
+  margin: 34px auto 22px;
+  padding: 13px 20px;
+  background-color: var(--recuadro-cat);
+  border: 1px solid var(--borde-verde-claro);
+  border-left: 5px solid var(--verde-lima);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-suave);
+}
+
+.icono {
+  width: 58px;
+  height: 58px;
+  padding: 8px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.Texto_icono_categorias {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* Título de cada categoría (H2) */
+.Texto_icono_categorias h2 {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h2);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--blanco);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Subtexto descriptivo de la categoría */
+.Texto_icono_categorias span {
+  font-size: var(--tam-texto);
+  line-height: 1.4;
+  color: var(--verde-menta);
+}
+
+/* =========================================================
+   7. CONTENEDOR Y TARJETAS DE PRODUCTOS
+   ========================================================= */
+
+/* Contenedor flexible de tarjetas */
+.tarjetas-grid {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto 36px;
+}
+
+/* Tarjeta individual de producto */
+.tarjeta {
+  background-color: var(--blanco);
+  color: var(--negro-suave);
+  width: 252px;
+  min-height: 345px;
+  border-radius: var(--radio-lg);
+  border: 1px solid rgba(20, 83, 45, 0.14);
+  box-shadow: var(--sombra-card);
+  text-align: left;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--sombra-hover);
+}
+
+.tarjeta .imagen-contenedor {
+  position: relative;
+  width: 100%;
+  height: 172px;
+  overflow: hidden;
+  background-color: #f3f4f6;
+}
+
+.tarjeta .imagen-contenedor img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.tarjeta:hover .imagen-contenedor img {
+  transform: scale(1.07);
+}
+
+/* Etiqueta superior de la tarjeta */
+.tarjeta .etiqueta {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: var(--verde-bosque);
+  color: var(--blanco);
+  font-size: 11px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: var(--radio-pill);
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta .info-tarjeta {
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* Nombre del producto (H3) */
+.tarjeta h3 {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h3);
+  font-weight: bold;
+  line-height: 1.25;
+  margin-bottom: 6px;
+  color: var(--negro-suave);
+}
+
+/* Descripción del producto */
+.tarjeta p {
+  font-size: var(--tam-pequeno);
+  color: var(--gris-texto);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.tarjeta .pie-tarjeta {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--gris-borde);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Precio del producto */
+.tarjeta h2 {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h3);
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--verde-bosque);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   8. BOTÓN AGREGAR
+   ========================================================= */
+.boton-comprar {
+  background-color: var(--verde-accion);
+  color: var(--blanco);
+  border: none;
+  padding: 9px 15px;
+  border-radius: var(--radio-pill);
+  cursor: pointer;
+  font-family: var(--fuente-cuerpo);
+  font-size: var(--tam-pequeno);
+  font-weight: bold;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.boton-comprar:hover {
+  background-color: var(--verde-bosque);
+  transform: scale(1.04);
+}
+
+.boton-comprar:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   9. FOOTER
+   ========================================================= */
+
+/* Pie de página inferior */
+.pie-pagina {
+  background-color: #1a1a1a;
+  color: var(--blanco);
+  padding-top: 44px;
+  font-family: var(--fuente-cuerpo);
+}
+
+.contenedor-footer {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 34px;
+  gap: 32px;
+}
+
+.columna-footer {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Título principal del footer (H3) */
+.columna-footer h3 {
+  color: var(--verde-lima);
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h2);
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+/* Subtítulos de columnas del footer (H4) */
+.columna-footer h4 {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-h3);
+  line-height: 1.3;
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--verde-lima);
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+.columna-footer p {
+  color: #cccccc;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.columna-footer ul {
+  list-style: none;
+}
+
+.columna-footer ul li {
+  margin-bottom: 10px;
+}
+
+.columna-footer ul li a {
+  color: #cccccc;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.25s ease;
+}
+
+.columna-footer ul li a:hover {
+  color: var(--verde-lima);
+}
+
+.copyright-footer {
+  background-color: #111111;
+  text-align: center;
+  padding: 16px 20px;
+  border-top: 1px solid #333333;
+}
+
+.copyright-footer p {
+  color: #888888;
+  font-size: var(--tam-pequeno);
+}
+
+/* =========================================================
+   10. RESPONSIVE · TABLETAS (<= 1024px)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .Navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 15px;
+  }
+
+  .Navbar input[type="search"] {
+    width: 300px;
+  }
+
+  .tarjetas-grid {
+    gap: 20px;
+  }
+
+  .tarjeta {
+    width: 230px;
+  }
+}
+
+/* =========================================================
+   11. RESPONSIVE · CELULARES (<= 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .Navbar {
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .Navbar a {
+    font-size: 15px;
+  }
+
+  .Navbar input[type="search"] {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .Navbar .botones {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .imagen_logo {
+    width: 140px;
+  }
+
+  .seccion-categorias {
+    padding: 32px 15px 50px;
+  }
+
+  .titulo-categorias {
+    padding: 20px 16px;
+    margin-bottom: 28px;
+  }
+
+  /* Reduce el tamaño del título principal en celulares */
+  .titulo-categorias h1,
+  .titulo-categorias h2 {
+    font-size: 28px;
+  }
+
+  .titulo-categorias p {
+    font-size: 15px;
+  }
+
+  .icono-categorias {
+    padding: 12px 15px;
+    margin-top: 24px;
+  }
+
+  .tarjeta {
+    width: 225px;
+  }
+
+  .contenedor-footer {
+    flex-direction: column;
+    gap: 24px;
+  }
+}
+
+/* =========================================================
+   12. RESPONSIVE · CELULARES PEQUEÑOS (<= 480px)
+   ========================================================= */
+@media (max-width: 480px) {
+  .Navbar a {
+    font-size: 14px;
+  }
+
+  .Navbar input[type="button"] {
+    padding: 9px 15px;
+    font-size: var(--tam-pequeno);
+  }
+
+  .titulo-categorias h1,
+  .titulo-categorias h2 {
+    font-size: 24px;
+  }
+
+  .titulo-categorias p {
+    font-size: 14px;
+  }
+
+  .icono {
+    width: 52px;
+    height: 52px;
+  }
+
+  .Texto_icono_categorias h2 {
+    font-size: 19px;
+  }
+
+  .tarjetas-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tarjeta {
+    width: 100%;
+    max-width: 325px;
+  }
+
+  .tarjeta .imagen-contenedor {
+    height: 190px;
+  }
+
+  .columna-footer {
+    min-width: 100%;
+  }
+}
